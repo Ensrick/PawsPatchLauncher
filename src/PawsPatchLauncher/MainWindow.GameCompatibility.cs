@@ -200,7 +200,7 @@ public partial class MainWindow
         InstalledGameLabel.Text = T("ВЕРСИЯ ИГРЫ", "GAME VERSION");
         InstalledGameText.Text = _game is null ? "—" : _installedGameVersion.Length > 0 ? _installedGameVersion : T("Не определена", "Unknown");
         var fileOnly = KnownFileOnlyGame;
-        InstalledGameText.Foreground = ColorBrush((problem && !fileOnly) || unreadable ? "#FF9D9D" : "#A9B7CB");
+        InstalledGameText.Foreground = StableBrushes.Of((problem && !fileOnly) || unreadable ? "#FF9D9D" : "#A9B7CB");
         GameCompatibilityButton.Visibility = problem && !fileOnly ? Visibility.Visible : Visibility.Collapsed;
         GameCompatibilityButton.ToolTip = T("Совместимость игры и патча", "Game and patch compatibility");
         AutomationProperties.SetName(GameCompatibilityButton, (string)GameCompatibilityButton.ToolTip);
@@ -220,7 +220,7 @@ public partial class MainWindow
         {
             ReadyStatusText.Text = problem ? _compatiblePatchUpdate is null ? T("Доступны файловые изменения", "File changes available")
                 : T("Обновите патч", "Update the patch") : T("Нужна проверка файлов", "File check required");
-            ReadyStatusText.Foreground = ColorBrush("#FF9D9D"); ReadyStatusBadge.Background = ColorBrush("#3B2226"); ReadyStatusBadge.BorderBrush = ColorBrush("#844B50");
+            ReadyStatusText.Foreground = StableBrushes.Of("#FF9D9D"); ReadyStatusBadge.Background = StableBrushes.Of("#3B2226"); ReadyStatusBadge.BorderBrush = StableBrushes.Of("#844B50");
         }
         if (!problem)
         {

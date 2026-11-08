@@ -39,6 +39,7 @@ public static class Program
         var legacyModMigrationChecks = args.Contains("--legacy-mod-migration-checks");
         var retainedSelectionChecks = args.Contains("--retained-selection-checks");
         var gameExitChecks = args.Contains("--game-exit-checks");
+        var statusTickChecks = args.Contains("--status-tick-checks");
         var uiRoundTwoChecks = args.Contains("--ui-round-two-checks");
         var firstRunPreview = args.Contains("--first-run-preview");
         var modPreview = args.FirstOrDefault(a=>a.StartsWith("--mod="))?.Split('=')[1];
@@ -111,6 +112,7 @@ public static class Program
             app.Shutdown(); return;
         }
         if (headlessChecks) { HeadlessChecks.Run(language); app.Shutdown(); return; }
+        if (statusTickChecks) { StatusTickChecks.Run(language); app.Shutdown(); return; }
         if (gameExitChecks || modLibraryChecks)
         {
             if (gameExitChecks) GameExitRecoveryChecks.Run(language);

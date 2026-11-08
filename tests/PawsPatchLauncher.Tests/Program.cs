@@ -467,6 +467,7 @@ try
     passed += PureFixesModeTests.Run();
     passed += PureOptionsTests.Run();
     passed += PureBetaTests.Run();
+    passed += StableBrushesTests.Run();
     passed += PublishedBetaCatalogTests.Run();
     Console.WriteLine($"PASS {passed}");
 }
